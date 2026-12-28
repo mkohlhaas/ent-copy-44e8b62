@@ -294,7 +294,7 @@ func newEnv(target string, names []string, tmpl *template.Template) error {
 			return fmt.Errorf("executing template %s: %w", name, err)
 		}
 		newFileTarget := filepath.Join(target, strings.ToLower(name+".go"))
-		if err := os.WriteFile(newFileTarget, b.Bytes(), 0644); err != nil {
+		if err := os.WriteFile(newFileTarget, b.Bytes(), 0o644); err != nil {
 			return fmt.Errorf("writing file %s: %w", newFileTarget, err)
 		}
 	}
@@ -312,14 +312,14 @@ func createDir(target string) error {
 	if target != defaultSchema {
 		return nil
 	}
-	if err := os.WriteFile("ent/generate.go", []byte(genFile), 0644); err != nil {
+	if err := os.WriteFile("ent/generate.go", []byte(genFile), 0o644); err != nil {
 		return fmt.Errorf("creating generate.go file: %w", err)
 	}
 	return nil
 }
 
 func fileExists(target, name string) bool {
-	var _, err = os.Stat(filepath.Join(target, strings.ToLower(name+".go")))
+	_, err := os.Stat(filepath.Join(target, strings.ToLower(name+".go")))
 
 	return err == nil
 }
